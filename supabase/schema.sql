@@ -74,6 +74,14 @@ alter table public.app_settings enable row level security;
 
 revoke all on public.albums, public.photos, public.app_settings, public.album_summaries from anon, authenticated;
 
+-- Grant the server role explicitly: newer projects may not expose new tables
+-- to the Data API by default, which shows up as "permission denied".
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.albums, public.photos, public.app_settings to service_role;
+grant select on public.album_summaries to service_role;
+
+notify pgrst, 'reload schema';
+
 -- ---------- private storage bucket for encrypted blobs ---------------
 
 insert into storage.buckets (id, name, public, file_size_limit)

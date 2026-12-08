@@ -58,7 +58,7 @@ export function route(fn: Handler, opts: { auth?: boolean; skipConfig?: boolean 
       }
       if (/permission denied/i.test(msg)) {
         return json(
-          { error: 'not_configured', detail: 'SUPABASE_SERVICE_ROLE_KEY ต้องเป็น secret key (sb_secret_…) หรือ service_role — ไม่ใช่ publishable / anon key' },
+          { error: 'not_configured', detail: 'Supabase ปฏิเสธสิทธิ์ — ตรวจว่า SUPABASE_SERVICE_ROLE_KEY เป็น secret key (sb_secret_…) ไม่ใช่ publishable / anon key แล้วรัน supabase/schema.sql ล่าสุดอีกครั้ง' },
           503,
         );
       }

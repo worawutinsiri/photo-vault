@@ -62,9 +62,10 @@ PIN ──────────── login ───────────
 1. สร้างโปรเจกต์ที่ <https://supabase.com> (Free tier ใช้ได้)
 2. **SQL Editor → New query** → วางเนื้อหาไฟล์ [`supabase/schema.sql`](supabase/schema.sql) → **Run**
    (สร้างตาราง, view, เปิด RLS และสร้าง private bucket ชื่อ `vault`)
-3. **Project Settings → API** คัดลอกค่าเหล่านี้
+3. **Project Settings → API Keys** คัดลอกค่าเหล่านี้
    - `Project URL` → ใช้เป็น `SUPABASE_URL`
-   - `service_role` key (secret) → ใช้เป็น `SUPABASE_SERVICE_ROLE_KEY`
+   - **Secret key** (`sb_secret_…`) หรือ legacy `service_role` → ใช้เป็น `SUPABASE_SERVICE_ROLE_KEY`
+     (ห้ามใช้ Publishable / anon key)
 
 ### 2) สร้าง Master Key
 
