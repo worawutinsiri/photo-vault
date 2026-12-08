@@ -56,6 +56,18 @@ export function route(fn: Handler, opts: { auth?: boolean; skipConfig?: boolean 
       if (/invalid api key|jwt|invalid compact jws/i.test(msg)) {
         return json({ error: 'not_configured', detail: 'SUPABASE_SERVICE_ROLE_KEY ไม่ถูกต้อง' }, 503);
       }
+      if (/permission denied/i.test(msg)) {
+        return json(
+          { error: 'not_configured', detail: 'SUPABASE_SERVICE_ROLE_KEY ต้องเป็น secret key (sb_secret_…) หรือ service_role — ไม่ใช่ publishable / anon key' },
+          503,
+        );
+      }
+      if (/invalid supabaseurl|fetch failed|enotfound|getaddrinfo|no route matched|invalid path/i.test(msg)) {
+        return json(
+          { error: 'not_configured', detail: 'เชื่อมต่อ Supabase ไม่ได้ — SUPABASE_URL ต้องเป็น https://<ref>.supabase.co (ไม่มี path ต่อท้าย) และโปรเจกต์ต้องไม่ถูก pause' },
+          503,
+        );
+      }
       console.error('[api]', req.method, req.nextUrl.pathname, e);
       return json(
         { error: 'server_error', detail: process.env.NODE_ENV === 'production' ? undefined : String(e) },
